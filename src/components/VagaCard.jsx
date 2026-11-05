@@ -1,4 +1,6 @@
+import { Link } from "react-router"
 function VagaCard({
+    id,
     empresa,
     cargo,
     salario,
@@ -19,7 +21,7 @@ function VagaCard({
                     </div>
                     <div className="card__actions">
                         <span>2h</span>
-                        <a href="">candidatar-se</a>
+                        <Link to={`/vaga/${id}`}>candidatar-se</Link>
                     </div>
                 </div>
     )

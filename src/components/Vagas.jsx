@@ -13,6 +13,7 @@ function Vagas() {
                 {
                     vagaList.map((vaga) => (
                         <VagaCard
+                            id={vaga.id}
                             key={vaga.id}
                             empresa={vaga.empresa}
                             cargo={vaga.cargo}
