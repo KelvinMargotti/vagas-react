@@ -14,14 +14,14 @@ function News() {
             return;
         } else {
             setError('')
-            setSuccess('Obrigado por assinar anossa newsletter')
+            setSuccess('Obrigado por assinar a nossa newsletter!')
             setEmail('');
         }
         
     }
 
     return(
-        <form>
+        <form className="news">
             <input 
                 value={email}
                 onChange= {(e) => setEmail(e.target.value)}
@@ -35,8 +35,8 @@ function News() {
             onClick= {handleOnClick}
             >Assinar</button>
 
-            {error && <p style={{color: 'red'}}>{error}</p>}
-            {success && <p style={{color: 'green'}}>{success}</p>}
+            {error && <p className="news__mensagem news__mensagem--erro">{error}</p>}
+            {success && <p className="news__mensagem news__mensagem--sucesso">{success}</p>}
 
         </form>
     )

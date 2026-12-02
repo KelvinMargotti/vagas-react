@@ -1,13 +1,14 @@
 import { Link } from "react-router"
+
 function Page404() {
     return (
-        <div> 
-            <h1>Ops!</h1>
-            <p>
-                404 - Página não encontrada
-            </p>
-            <Link to="/">Voltar para a página inicial</Link>
-        </div>
+        <main className="login">
+            <div className="login__card painel--centro">
+                <h1 className="login__logo">Ops!</h1>
+                <p>404 - Página não encontrada</p>
+                <Link to="/" className="btn">Voltar para a página inicial</Link>
+            </div>
+        </main>
     )
 }
 

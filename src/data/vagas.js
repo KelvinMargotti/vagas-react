@@ -7,7 +7,7 @@ const vagaList = [
         modelo: "CLT",
         tipo: "Efetivo",
         area: "Engenharia",
-        localização: "Santa Catarina",
+        localizacao: "Santa Catarina",
         publicada: "4h",
     },
      
@@ -19,7 +19,7 @@ const vagaList = [
         modelo: "PJ",
         tipo: "Efetivo",
         area: "Engenharia",
-        localização: "Rio Grande do Sul",
+        localizacao: "Rio Grande do Sul",
         publicada: "20h",
     },
 
@@ -31,7 +31,7 @@ const vagaList = [
         modelo: "CLT/PJ",
         tipo: "Efetivo",
         area: "Engenharia",
-        localização: "São Paulo",
+        localizacao: "São Paulo",
         publicada: "8h",
     },
 

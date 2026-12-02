@@ -1,18 +1,17 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import vagaList from '../data/vagas.js';
 import VagaCard from './VagaCard.jsx';
 import BarraFiltros from './Filtros.jsx';
 
 function Vagas() {
-    // Agora o estado separa cada grupo de filtro
     const [filtros, setFiltros] = useState({
         tipo: [],
         area: [],
         localizacao: []
     });
     const [mostrarAlerta, setMostrarAlerta] = useState(false);
+    const [busca, setBusca] = useState('');
 
-    // Recebe a categoria ("tipo", "area" ou "localizacao") e o valor marcado
     function alternarFiltro(categoria, valor) {
         setFiltros((prev) => {
             const listaAtual = prev[categoria];
@@ -33,6 +32,7 @@ function Vagas() {
             area: [],
             localizacao: []
         });
+        setBusca('');
         setMostrarAlerta(true);
 
         setTimeout(() => {
@@ -40,24 +40,32 @@ function Vagas() {
         }, 3000);
     }
 
-    // Lógica: OU dentro da mesma categoria, E entre categorias diferentes
     const vagasFiltradas = vagaList.filter((vaga) => {
         const bateTipo = filtros.tipo.length === 0 || filtros.tipo.includes(vaga.tipo);
         const bateArea = filtros.area.length === 0 || filtros.area.includes(vaga.area);
         const bateLocal = filtros.localizacao.length === 0 || filtros.localizacao.includes(vaga.localizacao);
+        const bateBusca = vaga.cargo.toLowerCase().includes(busca.toLowerCase())
+            || vaga.empresa.toLowerCase().includes(busca.toLowerCase());
 
-        return bateTipo && bateArea && bateLocal;
+        return bateTipo && bateArea && bateLocal && bateBusca;
     });
 
     return (
         <>
-            <main>
+            <main className="vagas-lista">
                 <div className="conteudo__header">
                     <h2>Últimas vagas</h2>
-                    <span>{vagasFiltradas.length} vagas - atualizado agora</span>
+                    <span>{vagasFiltradas.length} {vagasFiltradas.length === 1 ? 'vaga' : 'vagas'} - atualizado agora</span>
                 </div>
 
-                {/* Verifica se encontrou vagas ou exibe o aviso de lista vazia */}
+                <input
+                    className="busca"
+                    type="text"
+                    placeholder="Buscar por cargo ou empresa..."
+                    value={busca}
+                    onChange={(e) => setBusca(e.target.value)}
+                />
+
                 {vagasFiltradas.length > 0 ? (
                     vagasFiltradas.map((vaga) => (
                         <VagaCard
@@ -67,12 +75,16 @@ function Vagas() {
                             cargo={vaga.cargo}
                             salario={vaga.salario}
                             modelo={vaga.modelo}
+                            area={vaga.area}
+                            tipo={vaga.tipo}
+                            localizacao={vaga.localizacao}
                             publicada={vaga.publicada}
                         />
                     ))
                 ) : (
                     <div className="vagas-vazio">
-                        <p>Nenhuma vaga encontrada com os filtros selecionados.</p>
+                        <p className="vagas-vazio__titulo">Nenhuma vaga encontrada</p>
+                        <p>Nenhuma vaga bate com os filtros selecionados.</p>
                         <button 
                             type="button" 
                             className="btn-limpar" 

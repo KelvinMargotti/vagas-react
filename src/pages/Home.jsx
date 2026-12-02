@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Link } from 'react-router'
 import Header from '../components/Header'
 import Hero from '../components/Hero'
 import Footer from '../components/Footer'
@@ -7,8 +7,6 @@ import News from '../components/News'
 import Vagas from '../components/Vagas'
 
 function Home() {
-  const [count, setCount] = useState(0)
-
   return (
     <div>
         <Header/>
@@ -17,28 +15,26 @@ function Home() {
         title="As melhores vagas em startups de tecnologia"
         subtitle="Encontre oportunidades reais em empresas curadas. Sem cadastro, sem barreiras"
         >
-            <button className="btn" type="submit">Assinar</button>
-        </Hero>   
+            <Link to="/publicar" className="btn cta">Publicar Vaga - $299</Link>
+        </Hero>
 
         <div className="conteudo">
             <Vagas />
         </div>
 
-         <Hero
+        <Hero
         title="Vagas novas, toda quinta-feira"
         subtitle="Um resumo curto das melhores vagas direto no seu inbox"
         >
             <News/>
         </Hero>
 
-        <section>
-            <Hero    
-                title= "Quem já usa o OpenBoard"
-                subtitle= "Depoimentos de recrutadores e candidatos que já fecharam vaga por aqui." 
-            >
-                <Depoimentos/>
-            </Hero>
-        </section>
+        <Hero
+            title= "Quem já usa o OpenBoard"
+            subtitle= "Depoimentos de recrutadores e candidatos que já fecharam vaga por aqui."
+        >
+            <Depoimentos/>
+        </Hero>
 
         <Footer/>
 
@@ -47,4 +43,3 @@ function Home() {
 }
 
 export default Home;
-
