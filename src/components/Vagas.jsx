@@ -1,17 +1,65 @@
-import React from 'react'
-import vagaList from '../data/vagas.js'
+import React, { useState } from 'react';
+import vagaList from '../data/vagas.js';
 import VagaCard from './VagaCard.jsx';
+import BarraFiltros from './Filtros.jsx';
+
 function Vagas() {
-    return(
+    // Agora o estado separa cada grupo de filtro
+    const [filtros, setFiltros] = useState({
+        tipo: [],
+        area: [],
+        localizacao: []
+    });
+    const [mostrarAlerta, setMostrarAlerta] = useState(false);
+
+    // Recebe a categoria ("tipo", "area" ou "localizacao") e o valor marcado
+    function alternarFiltro(categoria, valor) {
+        setFiltros((prev) => {
+            const listaAtual = prev[categoria];
+            const novaLista = listaAtual.includes(valor)
+                ? listaAtual.filter((item) => item !== valor)
+                : [...listaAtual, valor];
+
+            return {
+                ...prev,
+                [categoria]: novaLista
+            };
+        });
+    }
+
+    function limparFiltros() {
+        setFiltros({
+            tipo: [],
+            area: [],
+            localizacao: []
+        });
+        setMostrarAlerta(true);
+
+        setTimeout(() => {
+            setMostrarAlerta(false);
+        }, 3000);
+    }
+
+    // Lógica: OU dentro da mesma categoria, E entre categorias diferentes
+    const vagasFiltradas = vagaList.filter((vaga) => {
+        const bateTipo = filtros.tipo.length === 0 || filtros.tipo.includes(vaga.tipo);
+        const bateArea = filtros.area.length === 0 || filtros.area.includes(vaga.area);
+        const bateLocal = filtros.localizacao.length === 0 || filtros.localizacao.includes(vaga.localizacao);
+
+        return bateTipo && bateArea && bateLocal;
+    });
+
+    return (
         <>
             <main>
                 <div className="conteudo__header">
                     <h2>Últimas vagas</h2>
-                    <span>7 vagas - atualizado agora</span>
+                    <span>{vagasFiltradas.length} vagas - atualizado agora</span>
                 </div>
 
-                {
-                    vagaList.map((vaga) => (
+                {/* Verifica se encontrou vagas ou exibe o aviso de lista vazia */}
+                {vagasFiltradas.length > 0 ? (
+                    vagasFiltradas.map((vaga) => (
                         <VagaCard
                             id={vaga.id}
                             key={vaga.id}
@@ -22,64 +70,28 @@ function Vagas() {
                             publicada={vaga.publicada}
                         />
                     ))
-                }
-
+                ) : (
+                    <div className="vagas-vazio">
+                        <p>Nenhuma vaga encontrada com os filtros selecionados.</p>
+                        <button 
+                            type="button" 
+                            className="btn-limpar" 
+                            onClick={limparFiltros}
+                        >
+                            Limpar filtros e ver todas as vagas
+                        </button>
+                    </div>
+                )}
             </main>
 
-            <aside>
-                <div className="conteudo__header">
-                    <h3>Filtros</h3>
-                    <a id="btn-limpar" href="">limpar</a>
-                </div>
-
-                <div className="alert">
-                    Filtros limpos!
-                </div>
-
-                <div className="conteudo__filter">
-                    <p>Tipo de vaga</p>
-
-                    <label htmlFor="ck-efetivo">
-                        <input className="filtro" type="checkbox" name="ck-efetivo" id="ck-efetivo"/> Efetivo
-                    </label>
-                    <label htmlFor="ck-estagio">
-                        <input className="filtro" type="checkbox" name="ck-estagio" id="ck-estagio"/> Estágio
-                    </label>
-                    <label htmlFor="ck-meio">
-                        <input className="filtro" type="checkbox" name="ck-meio" id="ck-meio"/> Meio período
-                    </label>
-                </div>
-
-                <div className="conteudo__filter">
-                    <p>Área</p>
-
-                    <label htmlFor="ck-engenharia">
-                        <input className="filtro" type="checkbox" name="ck-engenharia" id="ck-engenharia"/> Engenharia
-                    </label>
-                    <label htmlFor="ck-design">
-                        <input className="filtro" type="checkbox" name="ck-design" id="ck-design"/> Design
-                    </label>
-                    <label htmlFor="ck-gestao">
-                        <input className="filtro" type="checkbox" name="ck-gestao" id="ck-gestao"/> Gestão
-                    </label>
-                </div>
-
-                <div className="conteudo__filter">
-                    <p>Localização</p>
-
-                    <label htmlFor="ck-sp">
-                        <input className="filtro" type="checkbox" name="ck-sp" id="ck-sp"/> São Paulo
-                    </label>
-                    <label htmlFor="ck-sc">
-                        <input className="filtro" type="checkbox" name="ck-sc" id="ck-sc"/> Santa Catarina
-                    </label>
-                    <label htmlFor="ck-rs">
-                        <input className="filtro" type="checkbox" name="ck-rs" id="ck-rs"/> Rio Grande do Sul
-                    </label>
-                </div>
-            </aside>
+            <BarraFiltros
+                filtros={filtros}
+                alternarFiltro={alternarFiltro}
+                limparFiltros={limparFiltros}
+                mostrarAlerta={mostrarAlerta}
+            />
         </>
-    )
+    );
 }
 
 export default Vagas;

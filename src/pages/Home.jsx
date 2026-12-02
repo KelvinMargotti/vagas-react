@@ -17,7 +17,7 @@ function Home() {
         title="As melhores vagas em startups de tecnologia"
         subtitle="Encontre oportunidades reais em empresas curadas. Sem cadastro, sem barreiras"
         >
-            <button class="btn" type="submit">Assinar</button>
+            <button className="btn" type="submit">Assinar</button>
         </Hero>   
 
         <div className="conteudo">

@@ -7,24 +7,33 @@ function VagaCard({
     modelo,
     area,
     publicada,
+
 }) {
+
+const inicialEmpresa = empresa ? empresa.charAt(0).toUpperCase() : "?";
+
     return(
         <div className="card">
                     <div className="card__avatar">
-                        V
+                        {inicialEmpresa}
                     </div>
                     <div className="card__text">
-                        <p>Vercel</p>
-                        <h3 className="card__title">Full-stack Enginner </h3>
-                        <span className="card__badge">R$20k - R$30k</span>
-                        <span className="card__badge">Remoto</span>
+                        <p>{empresa}</p>
+                        <h3 className="card__title">{cargo}</h3>
+                        <span className="card__badge">{salario}</span>
+                        <span className="card__badge">{modelo}</span>
                     </div>
                     <div className="card__actions">
-                        <span>2h</span>
-                        <Link to={`/vaga/${id}`}>candidatar-se</Link>
+                        <span className="card__time">{publicada}</span>
+                        <Link to={`/vaga/${id}`} className= "card__link">
+                        candidatar-se
+                        </Link>
                     </div>
                 </div>
     )
 }
 
 export default VagaCard;
+
+
+

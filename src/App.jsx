@@ -3,7 +3,8 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Page404 from './pages/Page404.jsx'   
 import VagaDetalhe from './pages/VagaDetalhe.jsx'
-import './App.css'
+import PublicarVaga from './pages/PublicarVaga.jsx'
+import './App.css';
 
 function App() {
 
